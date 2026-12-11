@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: smartprice-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: smartprice
+      POSTGRES_PASSWORD: smartprice_dev_password
+      POSTGRES_DB: smartprice
+    ports:
+      - "5432:5432"
+    volumes:
+      - smartprice_pgdata:/var/lib/postgresql/data
+
+volumes:
+  smartprice_pgdata:
